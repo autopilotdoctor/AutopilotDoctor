@@ -1,14 +1,14 @@
 # AutopilotDoctor
 
 [![Release](https://img.shields.io/github/v/release/autopilotdoctor/AutopilotDoctor?style=flat-square&color=0078D4)](https://github.com/autopilotdoctor/AutopilotDoctor/releases/latest)
-[![Binary Size](https://img.shields.io/badge/binary-198%20KB%20standalone-success?style=flat-square)](https://github.com/autopilotdoctor/AutopilotDoctor/releases/latest)
+[![VirusTotal](https://img.shields.io/badge/VirusTotal-0%2F65%20Clean-brightgreen?style=flat-square)](https://www.virustotal.com/gui/file/d1b8240933483e16aed87f3f244a1c052e896bf2cd35534645fae46d9f4a2eb2)
+[![Package Size](https://img.shields.io/badge/package-33%20KB%20portable-success?style=flat-square)](https://github.com/autopilotdoctor/AutopilotDoctor/releases/latest)
 [![Telemetry](https://img.shields.io/badge/telemetry-zero-brightgreen?style=flat-square)](#privacy--security)
 [![Compatibility](https://img.shields.io/badge/OOBE-Shift%2BF10%20Ready-0078D4?style=flat-square)](#quick-start)
-[![Platform](https://img.shields.io/badge/Windows-10%20%7C%2011%20%7C%20PS%205.1-informational?style=flat-square)](#quick-start)
 
-**10-second Windows Autopilot, Entra ID, and Intune MDM pre-flight & failure diagnostics — in a single 198 KB executable.**
+**10-second Windows Autopilot, Entra ID, and Intune MDM pre-flight & failure diagnostics — in a 33 KB portable, fully auditable package.**
 
-Stop digging through `MDMDiagnosticsTool` cabs, Event Viewer XMLs, and `dsregcmd` outputs during OOBE. Run `AutopilotDoctor.exe` to audit device readiness, spot TLS/SSL inspection blockers, verify TPM/BitLocker/SCEP posture, and generate a clean, shareable HTML report with one-click PII redaction.
+Stop digging through `MDMDiagnosticsTool` cabs, Event Viewer XMLs, and `dsregcmd` outputs during OOBE. Launch AutopilotDoctor to audit device readiness, spot TLS/SSL inspection blockers, verify TPM/BitLocker/SCEP posture, and generate a clean, shareable HTML report with one-click PII redaction.
 
 🌐 **[Official Website](https://autopilotdoctor.github.io/AutopilotDoctor/)** | ⬇️ **[Download v1.3.0 (Free)](https://github.com/autopilotdoctor/AutopilotDoctor/releases/latest)** | ⚡ **[Get Pro / MSP License](https://autopilotdoctor.gumroad.com/l/qtryi)**
 
@@ -18,7 +18,7 @@ Stop digging through `MDMDiagnosticsTool` cabs, Event Viewer XMLs, and `dsregcmd
 
 ## Why AutopilotDoctor?
 
-* **Zero Dependencies:** Single portable `.exe` (198 KB). Runs natively on Windows 10/11 and directly inside **OOBE (`Shift+F10`)** using standard Windows PowerShell 5.1 APIs.
+* **Zero Dependencies & Fully Auditable:** Lightweight 33 KB portable ZIP (native Windows PowerShell 5.1 + WPF GUI). No unsigned `.exe` wrappers, **0/65 on VirusTotal**, and works directly inside **OOBE (`Shift+F10`)**.
 * **Built for Sharing & Escalation:** Generates a standalone, Dark/Light mode HTML report. Redact **Tenant IDs, UPNs, and Hostnames** in one click before attaching to Microsoft Support tickets, Reddit, or internal docs.
 * **Zero Telemetry:** Runs 100% locally. No external beacons, no analytics, no data leaves the endpoint.
 
@@ -33,14 +33,14 @@ Stop digging through `MDMDiagnosticsTool` cabs, Event Viewer XMLs, and `dsregcmd
 ## Quick Start
 
 ### Standard Windows Session
-1. Download `AutopilotDoctor.exe` from the [Latest Release](https://github.com/autopilotdoctor/AutopilotDoctor/releases/latest).
-2. Right-click and **Run as Administrator**.
-3. Click **Run Diagnostics** and export your HTML report (toggle **Anonymize** before sharing).
+1. Download **`AutopilotDoctor-v1.3.0-Portable.zip`** from the [Latest Release](https://github.com/autopilotdoctor/AutopilotDoctor/releases/latest) and extract it.
+2. Double-click **`Start-AutopilotDoctor.cmd`** (automatically prompts for Administrator elevation).
+3. Click **Run Full Diagnostic Scan** and export your HTML report (check **Anonymize** before sharing).
 
 ### Inside Windows OOBE (`Shift+F10`)
-1. Copy `AutopilotDoctor.exe` to a USB drive.
+1. Extract the ZIP folder onto a USB drive (e.g., `D:\AutopilotDoctor\`).
 2. During OOBE, press `Shift + F10` to open Command Prompt.
-3. Launch directly from the USB drive (e.g., `D:\AutopilotDoctor.exe`).
+3. Run `D:\AutopilotDoctor\Start-AutopilotDoctor.cmd`.
 
 ## Editions: Free vs. Pro
 
@@ -61,7 +61,7 @@ The core diagnostic engine and anonymized HTML reporting are **free forever**. P
 
 ## Privacy & Security
 
-* **Local Execution Only:** All diagnostic queries run locally against Windows WMI/CIM, Registry, Certificate Store, and standard Microsoft connectivity endpoints.
+* **Local Execution & Clean Verification:** All diagnostic queries run locally against Windows WMI/CIM, Registry, Certificate Store, and standard Microsoft connectivity endpoints. Verified **0/65 Clean on [VirusTotal](https://www.virustotal.com/gui/file/d1b8240933483e16aed87f3f244a1c052e896bf2cd35534645fae46d9f4a2eb2)**.
 * **License Verification:** Free Edition makes zero license calls. Pro activation verifies your Gumroad key once and caches validation offline for 30 days so you can troubleshoot air-gapped or broken OOBE networks.
 
 ## Feedback & Roadmap (v1.4)

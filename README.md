@@ -1,51 +1,69 @@
 # AutopilotDoctor
 
-**Portable, zero-telemetry Windows Autopilot, Entra ID, Intune MDM, TLS/SSL Inspection & 802.1X diagnostic engine.**
+[![Release](https://img.shields.io/github/v/release/autopilotdoctor/AutopilotDoctor?style=flat-square&color=0078D4)](https://github.com/autopilotdoctor/AutopilotDoctor/releases/latest)
+[![Binary Size](https://img.shields.io/badge/binary-198%20KB%20standalone-success?style=flat-square)](https://github.com/autopilotdoctor/AutopilotDoctor/releases/latest)
+[![Telemetry](https://img.shields.io/badge/telemetry-zero-brightgreen?style=flat-square)](#privacy--security)
+[![Compatibility](https://img.shields.io/badge/OOBE-Shift%2BF10%20Ready-0078D4?style=flat-square)](#quick-start)
+[![Platform](https://img.shields.io/badge/Windows-10%20%7C%2011%20%7C%20PS%205.1-informational?style=flat-square)](#quick-start)
 
-Built for SysAdmins and MSPs troubleshooting stubborn OOBE (`Shift+F10`) and Enrollment Status Page (ESP) failures without installing agents or collecting heavy `MDMDiagnostics` CAB logs first.
+**10-second Windows Autopilot, Entra ID, and Intune MDM pre-flight & failure diagnostics — in a single 198 KB executable.**
 
-[![Download Latest Release](https://img.shields.io/badge/Download-v1.3.0%20(Free%20Edition)-2563eb?style=for-the-badge&logo=windows)](https://github.com/autopilotdoctor/AutopilotDoctor/releases/latest)
-[![Live Overview](https://img.shields.io/badge/Website-Documentation-0f172a?style=for-the-badge)](https://autopilotdoctor.github.io/AutopilotDoctor/)
-[![Pro & MSP License](https://img.shields.io/badge/Upgrade-Pro%20%2F%20MSP%20License-16a34a?style=for-the-badge)](https://autopilotdoctor.gumroad.com/l/qtryi)
+Stop digging through `MDMDiagnosticsTool` cabs, Event Viewer XMLs, and `dsregcmd` outputs during OOBE. Run `AutopilotDoctor.exe` to audit device readiness, spot TLS/SSL inspection blockers, verify TPM/BitLocker/SCEP posture, and generate a clean, shareable HTML report with one-click PII redaction.
 
----
-
-### Interactive HTML Dashboard Preview (Anonymized Mode)
-
-![AutopilotDoctor Anonymized HTML Diagnostic Report](a1.png)
+🌐 **[Official Website](https://autopilotdoctor.github.io/AutopilotDoctor/)** | ⬇️ **[Download v1.3.0 (Free)](https://github.com/autopilotdoctor/AutopilotDoctor/releases/latest)** | ⚡ **[Get Pro / MSP License](https://autopilotdoctor.gumroad.com/l/qtryi)**
 
 ---
 
-## What It Checks in ~10 Seconds
+![AutopilotDoctor HTML Diagnostic Report](a1.png)
 
-* **Identity & Hardware Readiness:** Entra ID join state, Primary Refresh Token (PRT) health, MDM enrollment URLs, TPM 2.0 attestation readiness, and BitLocker status.
-* **Network & SSL Inspection Validation:** Direct TCP 443 and TLS certificate chain checks against Microsoft Autopilot, Intune, Delivery Optimization, and Graph endpoints (immediately flags Zscaler, Palo Alto, or FortiGate SSL decryption breaks).
-* **Certificates & 802.1X:** SCEP/PKCS client certificate validity, private key permissions, and wired/wireless 802.1X supplicant health.
-* **Intune Management Extension (IME):** Win32 app and PowerShell script failure parsing, exit codes, and deployment bottlenecks.
-* **1-Click Safe Sharing Anonymizer:** Automatically masks Tenant IDs, hostnames, UPNs, Wi-Fi SSIDs, and internal app names before exporting a standalone dark/light HTML report for ticket escalations.
+## Why AutopilotDoctor?
 
----
+* **Zero Dependencies:** Single portable `.exe` (198 KB). Runs natively on Windows 10/11 and directly inside **OOBE (`Shift+F10`)** using standard Windows PowerShell 5.1 APIs.
+* **Built for Sharing & Escalation:** Generates a standalone, Dark/Light mode HTML report. Redact **Tenant IDs, UPNs, and Hostnames** in one click before attaching to Microsoft Support tickets, Reddit, or internal docs.
+* **Zero Telemetry:** Runs 100% locally. No external beacons, no analytics, no data leaves the endpoint.
 
-## Quick Start (OOBE or Live Desktop)
+## Diagnostic Coverage (~10 Seconds)
 
-1. Download **`AutopilotDoctor.exe`** from the [Releases](https://github.com/autopilotdoctor/AutopilotDoctor/releases/latest) page.
-2. Run as **Administrator** (or launch directly from a USB drive inside Windows OOBE via `Shift + F10`).
-3. *(Optional)* Check **Anonymize Sensitive Identifiers** before scanning if you plan to share the report externally.
-4. Click **Run Full Diagnostic Scan** to generate an interactive standalone HTML report.
+* **Autopilot & Enrollment:** Autopilot profile presence, ZTDID/Hardware Hash readiness, ESP status, and MDM enrollment state.
+* **Identity & Auth:** Entra ID Join / Hybrid Join state, PRT (Primary Refresh Token) health, NGC/WHfB readiness.
+* **Hardware & Security:** TPM 2.0 attestation readiness, Secure Boot, and BitLocker encryption posture.
+* **Intune MDM & IME:** Intune Management Extension service health, sync state, and policy/app delivery checks.
+* **Network & PKI:** TLS/SSL inspection (MITM proxy) detection on Microsoft endpoints, plus SCEP / PKCS / 802.1X certificate chain checks.
 
----
+## Quick Start
 
-## Editions
+### Standard Windows Session
+1. Download `AutopilotDoctor.exe` from the [Latest Release](https://github.com/autopilotdoctor/AutopilotDoctor/releases/latest).
+2. Right-click and **Run as Administrator**.
+3. Click **Run Diagnostics** and export your HTML report (toggle **Anonymize** before sharing).
 
-| Feature | Free Edition | Pro / MSP Edition |
-| :--- | :---: | :---: |
-| Full Diagnostic Engine (Modules A–E) | Yes | Yes |
-| Standalone Dark/Light HTML Report | Yes | Yes |
-| 1-Click Tenant, Hostname & UPN Anonymizer | Yes | Yes |
-| Copy-Paste CLI Remediation Commands | — | **Yes** |
-| Hex Error Root-Cause Mapping | — | **Yes** |
-| Raw `.json` Export for Automation/SIEM | — | **Yes** |
-| Offline 30-Day OOBE License Caching | — | **Yes** |
+### Inside Windows OOBE (`Shift+F10`)
+1. Copy `AutopilotDoctor.exe` to a USB drive.
+2. During OOBE, press `Shift + F10` to open Command Prompt.
+3. Launch directly from the USB drive (e.g., `D:\AutopilotDoctor.exe`).
 
-* **Zero Telemetry:** Runs 100% locally using native PowerShell and .NET sockets. No diagnostic data ever leaves the endpoint.
-* **Perpetual Licensing:** One-time license options for [Pro SysAdmin (3 Seats) & MSP Teams (15 Seats)](https://autopilotdoctor.gumroad.com/l/qtryi).
+## Editions: Free vs. Pro
+
+The core diagnostic engine and anonymized HTML reporting are **free forever**. Pro unlocks remediation automation and offline engineering workflows for busy SysAdmins and MSPs.
+
+| Feature | Free Edition | Pro SysAdmin ($39) | MSP & Team Pack ($149) |
+| :--- | :---: | :---: | :---: |
+| Full Autopilot, Entra ID, TPM, Intune, TLS & PKI Scan | ✅ | ✅ | ✅ |
+| Single-File Dark/Light HTML Report | ✅ | ✅ | ✅ |
+| 1-Click Tenant / UPN / Hostname Anonymization | ✅ | ✅ | ✅ |
+| Copy-Paste CLI Remediation Commands | — | ✅ | ✅ |
+| Hex Error Root-Cause Analysis | — | ✅ | ✅ |
+| Raw `.json` Export for Automation / SIEM | — | ✅ | ✅ |
+| 30-Day Offline OOBE License Cache | — | ✅ | ✅ |
+| Seat Count | Unlimited | **3 Seats** | **15 Seats** |
+
+👉 **[Upgrade to Pro or MSP Pack on Gumroad](https://autopilotdoctor.gumroad.com/l/qtryi)**
+
+## Privacy & Security
+
+* **Local Execution Only:** All diagnostic queries run locally against Windows WMI/CIM, Registry, Certificate Store, and standard Microsoft connectivity endpoints.
+* **License Verification:** Free Edition makes zero license calls. Pro activation verifies your Gumroad key once and caches validation offline for 30 days so you can troubleshoot air-gapped or broken OOBE networks.
+
+## Feedback & Roadmap (v1.4)
+
+Found an edge case with a specific proxy, SCEP/NDES setup, or Autopilot error code? [Open an Issue](https://github.com/autopilotdoctor/AutopilotDoctor/issues) with an anonymized report snippet and it will be prioritized for v1.4.
